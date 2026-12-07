@@ -4,101 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#123c35">
-<title>Knitting Production.com
-</title>
+<title>Knitting Production Management</title>
 <style>
 :root{font-family:Arial,"Noto Sans Bengali",sans-serif;color:#172b27;background:#f2f6f4}
-*{box-sizing:border-box}body{margin:0;padding:16px 13px 30px}
-header{background:#123c35;color:white;padding:19px;border-radius:18px;margin-bottom:14px}
-h1{font-size:21px;margin:0 0 5px}header p{margin:0;color:#d5e9e3;font-size:13px}
-.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.stat,.card,.settings{background:white;border-radius:15px;padding:14px;box-shadow:0 2px 9px #173d3010}
-.stat small{color:#64746f}.stat strong{display:block;font-size:23px;margin-top:5px;color:#08744e}
-h2{font-size:17px;margin:8px 0 12px}
-.machine{background:white;border-radius:15px;padding:14px;margin-bottom:12px;box-shadow:0 2px 9px #173d3010}
-.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.mhead input,.mhead select{font-weight:bold;font-size:15px;border:0;background:#f2f6f4;padding:9px;border-radius:8px;width:34%;min-width:90px}
-.mhead select{width:52%}
-.pill{font-size:11px;color:#08744e;background:#e3f5ec;padding:6px 8px;border-radius:20px;white-space:nowrap}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+*{box-sizing:border-box}
+body{margin:0;padding:0 12px 30px;max-width:1100px;margin:0 auto}
+.top{background:#123c35;color:white;padding:14px 16px;border-radius:0 0 16px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.top h1{font-size:18px;margin:0}
+.top label{font-size:12px;color:#d5e9e3;margin-right:6px}
+.top select{padding:7px;border-radius:8px;border:0;font-size:14px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;position:sticky;top:0;background:#f2f6f4;z-index:5}
+.nav button{white-space:nowrap;background:#e5efeb;color:#164b3b;padding:9px 13px;font-size:13px;border-radius:20px}
+.nav button.on{background:#126b50;color:white}
+.view{display:none}.view.on{display:block}
+h2{font-size:17px;margin:10px 0}
+h3{font-size:15px;margin:12px 0 8px}
+.card,.machine,.settings{background:white;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 9px #173d3010}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:white;border-radius:14px;padding:12px;box-shadow:0 2px 9px #173d3010}
+.stat small{color:#64746f;font-size:12px}
+.stat strong{display:block;font-size:19px;margin-top:4px;color:#08744e}
+.stat.bad strong{color:#a12e26}
 label{font-size:12px;color:#596b65;display:block;margin-bottom:4px}
-input[type=number],select.wsel{width:100%;padding:10px;border:1px solid #d8e2de;border-radius:8px;font-size:16px;background:#fbfdfc}
-button{border:0;border-radius:10px;padding:12px 14px;font-size:14px;font-weight:bold;cursor:pointer}
+input,select{width:100%;padding:10px;border:1px solid #d8e2de;border-radius:8px;font-size:15px;background:#fbfdfc}
+button{border:0;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:bold;cursor:pointer}
 .primary{background:#126b50;color:white;width:100%;margin:8px 0}
 .secondary{background:#e5efeb;color:#164b3b}
-.danger{background:#fff0ee;color:#a12e26;padding:8px 10px}
-.settings{margin-top:14px}
-.fabcell{display:flex;flex-direction:column;grid-column:span 2}
+.danger{background:#fff0ee;color:#a12e26;padding:7px 9px;font-size:12px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;align-items:end}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.mhead input,.mhead select{font-weight:bold;width:auto;flex:1;min-width:110px}
+.pill{font-size:11px;color:#08744e;background:#e3f5ec;padding:6px 8px;border-radius:20px;white-space:nowrap}
+.fabcell{grid-column:span 2}
 .fabgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:5px}
 .fbtn{background:#e5efeb;color:#164b3b;padding:10px 4px;font-size:12px}
 .fbtn.active{background:#126b50;color:white}
-.fx{border:1px solid #d8e2de;border-radius:10px;padding:10px;margin-bottom:8px}
-.note{font-size:12px;color:#60716b;line-height:1.5;margin:12px 2px}
-.report{background:#123c35;color:white;border-radius:16px;padding:16px;margin-top:12px}
-.report .big{font-size:30px;font-weight:bold;color:#8af0bd;margin:5px 0 12px}
+.tw{overflow-x:auto;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;background:white}
+th,td{padding:7px;border-bottom:1px solid #e3ebe8;text-align:left;white-space:nowrap}
+th{background:#e5efeb}
+.num{text-align:right}
+.bar{height:8px;background:#e3ebe8;border-radius:4px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:#126b50}
+.neg{color:#a12e26;font-weight:bold}
+.report{background:#123c35;color:white;border-radius:16px;padding:16px;margin:12px 0}
+.report .big{font-size:28px;font-weight:bold;color:#8af0bd;margin:5px 0 10px}
 .line{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid #ffffff25;font-size:14px}
-.achv{margin-top:14px;background:#0d2c27;border-radius:12px;padding:10px}
-.achv h3{font-size:15px;margin:4px 0 8px;color:#8af0bd}
 .trow{display:grid;grid-template-columns:1.4fr 1fr 1.1fr .7fr;gap:6px;align-items:center;padding:8px 0;border-top:1px solid #ffffff25;font-size:13px}
 .trow.head{font-weight:bold;border-top:0;color:#d5e9e3;font-size:12px}
 .trow.total{font-weight:bold;color:#8af0bd}
 .tach{width:100%;padding:6px;border-radius:6px;border:0;font-size:14px;background:white;color:#172b27}
-.tpct{text-align:right}
+.achv{background:#0d2c27;border-radius:12px;padding:10px}
+.note{font-size:12px;color:#60716b;line-height:1.5;margin:8px 2px}
+.banner{background:#fff6dd;border-radius:10px;padding:10px;font-size:13px;margin-bottom:12px}
+.fx{border:1px solid #d8e2de;border-radius:10px;padding:10px;margin-bottom:8px}
+.fx code{display:block;font-size:12px;word-break:break-word;margin-top:4px;font-family:"Courier New",monospace}
+.row{display:flex;gap:9px;flex-wrap:wrap}
+.row>*{flex:1;min-width:150px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+textarea{width:100%;min-height:90px;padding:8px;border-radius:8px;border:1px solid #d8e2de;font-size:12px}
 </style>
 </head>
 <body>
-<header><h1>Maruf Knitting Production Software
-     <br>Phone: 016031-69658 | Email: marufilislam23@gmail.com
-</h1><p>Multi-Machine Management · Production Unit: KG</p></header>
 
-<div class="summary" style="margin-top:14px">
- <div class="stat"><small>Total Machines</small><strong id="machineCount">0</strong></div>
- <div class="stat"><small>Hourly Production</small><strong id="hourlyTotal">0.00 KG</strong></div>
+<div class="top">
+ <h1>Maruf Knitting Production Management</h1>
+ <div><label for="hours">Working Schedule</label>
+  <select id="hours" onchange="setHours(this.value)">
+   <option value="8">8 ঘন্টা</option>
+   <option value="12">12 ঘন্টা</option>
+  </select></div>
 </div>
 
-<div class="settings" style="margin-top:0">
- <h2>Working Schedule</h2>
- <label>ঘণ্টা নির্বাচন করুন</label>
- <select id="hours" class="wsel" onchange="localStorage.setItem('knitHours',this.value);refresh()">
-  <option value="8">8 ঘন্টা</option>
-  <option value="12">12 ঘন্টা</option>
- </select>
-</div>
+<nav class="nav" id="nav"></nav>
 
-<h2>মেশিনের তালিকা</h2>
-<div id="machines"></div>
-<button class="primary" onclick="addMachine()">＋ নতুন মেশিন যোগ করুন</button>
-<p class="note">নতুন মেশিন যোগ করলে আগের মেশিনের ইনপুট ও Fabric Type কপি হবে। 3T Fleece ও Terry নির্বাচন করলে Excel-এর Knit / Binding / Loop ফর্মুলা অনুযায়ী আলাদা ইনপুট দেখাবে।</p>
-
-<div class="report">
- <small>ALL MACHINE SHIFT PRODUCTION</small>
- <div class="big" id="shiftBig">0.00 KG</div>
- <div class="line"><span>Hourly Total</span><b id="hourlyLine">0.00 KG</b></div>
- <div class="line"><span>Shift Total</span><b id="shiftTotal">0.00 KG</b></div>
-
- <div class="achv">
-  <h3>Achieved Production (Machine-wise)</h3>
-  <div id="machineReport"></div>
-  <div class="actions" style="grid-template-columns:1fr">
-   <button class="secondary" onclick="exportAchieved()">Export Achieved CSV</button>
-  </div>
- </div>
-</div>
-
-<div class="actions">
- <button class="secondary" onclick="exportCSV()">Export CSV</button>
- <button class="secondary" onclick="resetAll()">Reset All</button>
-</div>
-
-<div class="settings">
- <h2>Counter Calculator</h2>
- <div id="counter"></div>
- <p class="note">Counter = Quantity ÷ (প্রতি রাউন্ডে KG)। 1x1 Rib-এ ÷ 2, 2x2 Rib-এ ÷ (4/3), 3T Fleece-এ Knit + Binding + Loop-এর যোগফল ÷ 3, এবং Terry-তে 0.85 গুণ যোগ হবে।</p>
-</div>
-<p class="note">ফলাফল বাস্তব মেশিনে যাচাই করে নেবেন। ডেটা এই ফোনের অ্যাপেই সংরক্ষিত থাকে।</p>
+<section class="view" id="v-dash"></section>
+<section class="view" id="v-mach"></section>
+<section class="view" id="v-hour"></section>
+<section class="view" id="v-yarn"></section>
+<section class="view" id="v-roll"></section>
+<section class="view" id="v-cnt"></section>
+<section class="view" id="v-exp"></section>
 
 <script>
+/* ================= constants & calculations ================= */
 const K=1693344.44;
 const FABRICS={
  sj:{label:'Single Jersey',factor:1,scale:1,parts:['main']},
@@ -116,34 +106,21 @@ const MDEF={name:'Machine 01',fabric:'sj',dia:30,gauge:28,feeder:90,stitch:2.8,r
 const CDEF={fabric:'sj',dia:42,gauge:24,feeder:96,stitch:2.6,count:36,qty:5,bindCount:71,bindSL:3,loopCount:12,loopSL:1.9};
 
 function num(v){return Number(v)||0}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function hrsVal(){return Number(document.getElementById('hours').value)||8}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(n,d=2){return (Number(n)||0).toFixed(d)}
+function pct(a,b){return b>0?a/b*100:0}
+function pad(n){return String(n).padStart(2,'0')}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function uid(){return Math.random().toString(36).slice(2,9)+Date.now().toString(36)}
+function hrsVal(){return Number(DB.hours)||8}
 
-let machines=[];
-try{machines=JSON.parse(localStorage.getItem('knitMachines')||'[]')}catch(e){}
-if(!Array.isArray(machines))machines=[];
-if(!machines.length)machines=[{...MDEF}];
-machines.forEach(m=>{
- if(!FABRICS[m.fabric])m.fabric='sj';
- for(const k in MDEF){if(m[k]===undefined)m[k]=MDEF[k]}
-});
-let counter={...CDEF};
-try{const c=JSON.parse(localStorage.getItem('knitCounter')||'null');if(c&&typeof c==='object')counter={...CDEF,...c}}catch(e){}
-if(!FABRICS[counter.fabric])counter.fabric='sj';
-document.getElementById('hours').value=localStorage.getItem('knitHours')||'8';
-
-function saveMachines(){localStorage.setItem('knitMachines',JSON.stringify(machines))}
-function saveCounter(){localStorage.setItem('knitCounter',JSON.stringify(counter))}
-
-// KG produced per one machine revolution (no efficiency)
 function kgPerRound(x){
  const f=FABRICS[x.fabric]||FABRICS.sj;
  const d=num(x.dia),g=num(x.gauge),fe=num(x.feeder);
  if(d<=0||g<=0||fe<=0)return 0;
  let sum=0;
  for(const p of f.parts){
-  const [ck,sk]=PK[p];
-  const cnt=num(x[ck]),sl=num(x[sk]);
+  const [ck,sk]=PK[p];const cnt=num(x[ck]),sl=num(x[sk]);
   if(cnt<=0||sl<=0)return 0;
   sum+=f.factor*3.1416*d*g*sl*fe/(K*cnt);
  }
@@ -154,46 +131,167 @@ function production(m,h){
  if(eff<0||eff>100)return 0;
  return kgPerRound(m)*num(m.rpm)*60*num(h)*(eff/100);
 }
-function counterValue(c){
- const k=kgPerRound(c);
- return k>0?num(c.qty)/k:0;
+function counterValue(c){const k=kgPerRound(c);return k>0?num(c.qty)/k:0}
+
+/* ================= data ================= */
+let DB=load();
+function normalize(d){
+ d=d||{};
+ const out={
+  machines:Array.isArray(d.machines)?d.machines:[],
+  hours:String(d.hours||'8'),
+  counter:{...CDEF,...(d.counter||{})},
+  hourly:Array.isArray(d.hourly)?d.hourly:[],
+  yarn:Array.isArray(d.yarn)?d.yarn:[],
+  rolls:Array.isArray(d.rolls)?d.rolls:[],
+  settings:{lastBackup:'',...(d.settings||{})}
+ };
+ if(!out.machines.length)out.machines=[{...MDEF}];
+ out.machines.forEach(m=>{
+  if(!m.id)m.id=uid();
+  if(!FABRICS[m.fabric])m.fabric='sj';
+  for(const k in MDEF){if(m[k]===undefined)m[k]=MDEF[k]}
+ });
+ if(!FABRICS[out.counter.fabric])out.counter.fabric='sj';
+ return out;
+}
+function load(){
+ try{const raw=localStorage.getItem('kpms_v2');if(raw)return normalize(JSON.parse(raw))}catch(e){}
+ // migrate from v1.x
+ let machines=[],counter=null;
+ try{machines=JSON.parse(localStorage.getItem('knitMachines')||'[]')}catch(e){}
+ try{counter=JSON.parse(localStorage.getItem('knitCounter')||'null')}catch(e){}
+ return normalize({machines,hours:localStorage.getItem('knitHours')||'8',counter});
+}
+function save(){localStorage.setItem('kpms_v2',JSON.stringify(DB))}
+function mName(id){const m=DB.machines.find(x=>x.id===id);return m?m.name:'—'}
+function mFab(id){const m=DB.machines.find(x=>x.id===id);return m?FABRICS[m.fabric].label:'—'}
+
+/* ================= navigation ================= */
+const TABS=[
+ ['dash','ড্যাশবোর্ড'],['mach','মেশিন'],['hour','ঘণ্টাভিত্তিক'],['yarn','সুতা (In/Out)'],
+ ['roll','রোল ও ফেব্রিক'],['cnt','কাউন্টার'],['exp','এক্সপোর্ট ও ব্যাকআপ']
+];
+let CUR='dash';
+const UI={dash:todayStr(),hour:todayStr(),roll:{from:'',to:''},exp:todayStr()};
+const RENDER={dash:renderDash,mach:renderMach,hour:renderHour,yarn:renderYarn,roll:renderRoll,cnt:renderCounter,exp:renderExport};
+
+function buildNav(){
+ document.getElementById('nav').innerHTML=TABS.map(([id,l])=>`<button class="${id===CUR?'on':''}" onclick="showTab('${id}')">${l}</button>`).join('');
+}
+function showTab(id){
+ CUR=id;
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+id));
+ buildNav();
+ RENDER[id]();
+}
+function setHours(v){DB.hours=v;save();showTab(CUR)}
+
+/* ================= dashboard ================= */
+function dayStats(d){
+ const hrs=hrsVal();
+ const logs=DB.hourly.filter(x=>x.date===d);
+ const rolls=DB.rolls.filter(x=>x.date===d);
+ const yarn=DB.yarn.filter(x=>x.date===d);
+ const rows=DB.machines.map(m=>{
+  const tar=production(m,hrs);
+  const logged=logs.filter(x=>x.machineId===m.id);
+  const ach=logged.reduce((s,x)=>s+num(x.kg),0);
+  return {m,tar,ach,hours:logged.length};
+ });
+ const yIn=yarn.filter(x=>x.type==='in').reduce((s,x)=>s+num(x.kg),0);
+ const yOut=yarn.filter(x=>x.type==='out').reduce((s,x)=>s+num(x.kg),0);
+ const stock=DB.yarn.reduce((s,x)=>s+(x.type==='in'?num(x.kg):-num(x.kg)),0);
+ return {
+  rows,
+  hourlyTarget:DB.machines.reduce((s,m)=>s+production(m,1),0),
+  tar:rows.reduce((s,r)=>s+r.tar,0),
+  ach:rows.reduce((s,r)=>s+r.ach,0),
+  rollCount:rolls.length,
+  rollKg:rolls.reduce((s,x)=>s+num(x.weight),0),
+  yIn,yOut,stock
+ };
+}
+function renderDash(){
+ const d=UI.dash,s=dayStats(d);
+ const p=pct(s.ach,s.tar);
+ const cards=[
+  ['মেশিন সংখ্যা',DB.machines.length],
+  ['ঘণ্টা টার্গেট (KG/H)',fmt(s.hourlyTarget)+' KG'],
+  ['শিফট টার্গেট',fmt(s.tar)+' KG'],
+  ['আসল উৎপাদন (লগ)',fmt(s.ach)+' KG'],
+  ['Achieved %',fmt(p,1)+'%',p<100?'bad':''],
+  ['রোল (সংখ্যা)',s.rollCount],
+  ['রোল ওজন',fmt(s.rollKg)+' KG'],
+  ['সুতা IN',fmt(s.yIn)+' KG'],
+  ['সুতা OUT',fmt(s.yOut)+' KG'],
+  ['সুতা স্টক',fmt(s.stock)+' KG',s.stock<0?'bad':'']
+ ];
+ document.getElementById('v-dash').innerHTML=`
+  <div class="card row"><div><label>তারিখ</label><input type="date" value="${UI.dash}" onchange="UI.dash=this.value;renderDash()"></div></div>
+  <div class="cards">${cards.map(([l,v,c])=>`<div class="stat ${c||''}"><small>${l}</small><strong>${v}</strong></div>`).join('')}</div>
+  <h3>মেশিন অনুযায়ী (${d})</h3>
+  <div class="tw"><table>
+   <tr><th>মেশিন</th><th>ফেব্রিক</th><th class="num">শিফট টার্গেট</th><th class="num">লগ করা উৎপাদন</th><th class="num">%</th><th>অগ্রগতি</th></tr>
+   ${s.rows.length?s.rows.map(r=>{const q=pct(r.ach,r.tar);return `<tr><td>${esc(r.m.name)}</td><td>${FABRICS[r.m.fabric].label}</td><td class="num">${fmt(r.tar)}</td><td class="num">${fmt(r.ach)}</td><td class="num ${q<100?'neg':''}">${fmt(q,1)}%</td><td><div class="bar"><i style="width:${Math.min(q,100)}%"></i></div></td></tr>`}).join(''):'<tr><td colspan="6">কোনো মেশিন নেই</td></tr>'}
+  </table></div>
+  <p class="note">“লগ করা উৎপাদন” ঘণ্টাভিত্তিক ট্যাব থেকে আসে। টার্গেট বর্তমান Working Schedule (${hrsVal()} ঘণ্টা) অনুযায়ী হিসাব হয়।</p>`;
 }
 
+/* ================= machines ================= */
 function partFields(fab){
- const f=FABRICS[fab];
- const fl=fab==='fl'||fab==='tr';
+ const f=FABRICS[fab];const fl=fab==='fl'||fab==='tr';
  const out=[['count',fl?'Knit Count (Ne)':'Yarn Count (Ne)'],['stitch',fl?'Knit S/L (mm)':'Stitch Length (mm)']];
  if(f.parts.includes('bind'))out.push(['bindCount','Binding Count (Ne)'],['bindSL','Binding S/L (mm)']);
  if(f.parts.includes('loop'))out.push(['loopCount','Loop Count (Ne)'],['loopSL','Loop S/L (mm)']);
  return out;
 }
-function inp(x,k,label,handler){
- return `<div><label>${label}</label><input type="number" step="any" value="${esc(x[k])}" oninput="${handler}"></div>`;
-}
+function inp(x,k,label,handler){return `<div><label>${label}</label><input type="number" step="any" value="${esc(x[k])}" oninput="${handler}"></div>`}
 
-function setFabric(i,key){
- if(!FABRICS[key]||!machines[i])return;
- machines[i].fabric=key;
- if(PRESET[key])Object.assign(machines[i],PRESET[key]);
- saveMachines();buildCards();
+function renderMach(){
+ document.getElementById('v-mach').innerHTML=`
+  <div class="cards">
+   <div class="stat"><small>মোট মেশিন</small><strong id="machineCount">0</strong></div>
+   <div class="stat"><small>ঘণ্টা প্রোডাকশন (টার্গেট)</small><strong id="hourlyTotal">0.00 KG</strong></div>
+   <div class="stat"><small>শিফট টার্গেট</small><strong id="shiftTotal">0.00 KG</strong></div>
+  </div>
+  <h2>মেশিনের তালিকা</h2>
+  <div id="machines"></div>
+  <button class="primary" onclick="addMachine()">＋ নতুন মেশিন যোগ করুন</button>
+  <p class="note">নতুন মেশিন যোগ করলে আগের মেশিনের ইনপুট ও Fabric Type কপি হবে।</p>
+  <div class="report">
+   <small>ALL MACHINE SHIFT PRODUCTION</small>
+   <div class="big" id="shiftBig">0.00 KG</div>
+   <div class="line"><span>Hourly Total</span><b id="hourlyLine">0.00 KG</b></div>
+   <div class="achv" style="margin-top:12px">
+    <h3 style="color:#8af0bd">Achieved Production (ম্যানুয়াল শিফট)</h3>
+    <div id="machineReport"></div>
+    <button class="secondary primary" onclick="exportAchieved()">Export Achieved CSV</button>
+   </div>
+  </div>`;
+ buildCards();
 }
-function update(i,k,v){machines[i][k]=v;saveMachines();refresh()}
-function updAch(i,v){machines[i].achieved=v;saveMachines();refreshReport()}
+function setFabric(i,key){
+ if(!FABRICS[key]||!DB.machines[i])return;
+ DB.machines[i].fabric=key;
+ if(PRESET[key])Object.assign(DB.machines[i],PRESET[key]);
+ save();buildCards();
+}
+function update(i,k,v){DB.machines[i][k]=v;save();refresh()}
+function updAch(i,v){DB.machines[i].achieved=v;save();refreshReport()}
 function addMachine(){
- const last=machines[machines.length-1]||{...MDEF};
- machines.push({...last,name:'Machine '+String(machines.length+1).padStart(2,'0')});
- saveMachines();buildCards();
+ const last=DB.machines[DB.machines.length-1]||{...MDEF};
+ DB.machines.push({...last,id:uid(),name:'Machine '+String(DB.machines.length+1).padStart(2,'0'),achieved:''});
+ save();buildCards();
 }
 function removeMachine(i){
- if(machines.length<2)return;
- machines.splice(i,1);
- saveMachines();buildCards();
+ if(DB.machines.length<2)return;
+ DB.machines.splice(i,1);save();buildCards();
 }
-
 function buildCards(){
- const root=document.getElementById('machines');
+ const root=document.getElementById('machines');if(!root)return;
  root.innerHTML='';
- machines.forEach((m,i)=>{
+ DB.machines.forEach((m,i)=>{
   const list=[['rpm','RPM'],['dia','Dia (Inch)'],['gauge','Gauge'],['feeder','Total Feeder'],...partFields(m.fabric),['eff','Efficiency (%)']];
   const card=document.createElement('section');
   card.className='machine';
@@ -203,110 +301,331 @@ function buildCards(){
  buildReport();
  refresh();
 }
-
-function buildCounter(){
- const box=document.getElementById('counter');
- const opts=Object.entries(FABRICS).map(([k,f])=>`<option value="${k}" ${k===counter.fabric?'selected':''}>${f.label}</option>`).join('');
- const list=[['dia','Dia (Inch)'],['gauge','Gauge'],['feeder','Total Feeder'],...partFields(counter.fabric),['qty','Quantity (KG)']];
- box.innerHTML=`<div class="mhead"><select onchange="counter.fabric=this.value;saveCounter();buildCounter()">${opts}</select><span class="pill cres"></span></div><div class="fields">${list.map(([k,l])=>inp(counter,k,l,`updCounter('${k}',this.value)`)).join('')}</div>`;
- refreshCounter();
-}
-function updCounter(k,v){counter[k]=v;saveCounter();refreshCounter()}
-function refreshCounter(){
- const el=document.querySelector('#counter .cres');
- if(el)el.textContent='Counter: '+counterValue(counter).toFixed(2);
-}
-
 function buildReport(){
- const box=document.getElementById('machineReport');
- let html=`<div class="trow head"><span>Machine</span><span>Target KG</span><span>Achieved KG</span><span class="tpct">%</span></div>`;
- machines.forEach((m,i)=>{
-  html+=`<div class="trow" data-i="${i}"><span class="tname">${esc(m.name)} <small style="opacity:.7">(${FABRICS[m.fabric].label})</small></span><span class="ttar">0.00</span><input class="tach" type="number" step="any" value="${esc(m.achieved)}" oninput="updAch(${i},this.value)"><span class="tpct">0%</span></div>`;
+ const box=document.getElementById('machineReport');if(!box)return;
+ let html=`<div class="trow head"><span>Machine</span><span>Target KG</span><span>Achieved KG</span><span>%</span></div>`;
+ DB.machines.forEach((m,i)=>{
+  html+=`<div class="trow" data-i="${i}"><span>${esc(m.name)} <small style="opacity:.7">(${FABRICS[m.fabric].label})</small></span><span class="ttar">0.00</span><input class="tach" type="number" step="any" value="${esc(m.achieved)}" oninput="updAch(${i},this.value)"><span class="tpct">0%</span></div>`;
  });
- html+=`<div class="trow total"><span>Total</span><span class="gtar">0.00</span><span class="gach">0.00</span><span class="gpct tpct">0%</span></div>`;
+ html+=`<div class="trow total"><span>Total</span><span class="gtar">0.00</span><span class="gach">0.00</span><span class="gpct">0%</span></div>`;
  box.innerHTML=html;
 }
-
+function setT(id,t){const e=document.getElementById(id);if(e)e.textContent=t}
 function refresh(){
  const hrs=hrsVal();
- const cards=document.getElementById('machines').children;
- machines.forEach((m,i)=>{
-  const card=cards[i];
-  if(!card)return;
-  card.querySelector('.pill').textContent=production(m,1).toFixed(3)+' KG/H';
-  card.querySelector('.pshift').textContent=production(m,hrs).toFixed(2)+' KG/Shift';
-  card.querySelectorAll('.fbtn').forEach(b=>b.classList.toggle('active',b.dataset.f===m.fabric));
+ const cards=document.getElementById('machines')?document.getElementById('machines').children:[];
+ DB.machines.forEach((m,i)=>{
+  const c=cards[i];if(!c)return;
+  c.querySelector('.pill').textContent=production(m,1).toFixed(3)+' KG/H';
+  c.querySelector('.pshift').textContent=production(m,hrs).toFixed(2)+' KG/Shift';
+  c.querySelectorAll('.fbtn').forEach(b=>b.classList.toggle('active',b.dataset.f===m.fabric));
  });
- const hourly=machines.reduce((s,m)=>s+production(m,1),0);
- const shift=machines.reduce((s,m)=>s+production(m,hrs),0);
- document.getElementById('machineCount').textContent=machines.length;
- document.getElementById('hourlyTotal').textContent=hourly.toFixed(2)+' KG';
- document.getElementById('hourlyLine').textContent=hourly.toFixed(2)+' KG';
- document.getElementById('shiftTotal').textContent=shift.toFixed(2)+' KG';
- document.getElementById('shiftBig').textContent=shift.toFixed(2)+' KG';
+ const hourly=DB.machines.reduce((s,m)=>s+production(m,1),0);
+ const shift=DB.machines.reduce((s,m)=>s+production(m,hrs),0);
+ setT('machineCount',DB.machines.length);
+ setT('hourlyTotal',fmt(hourly)+' KG');
+ setT('hourlyLine',fmt(hourly)+' KG');
+ setT('shiftTotal',fmt(shift)+' KG');
+ setT('shiftBig',fmt(shift)+' KG');
  refreshReport();
- refreshCounter();
 }
-
 function refreshReport(){
  const hrs=hrsVal();
- const rows=document.querySelectorAll('#machineReport .trow[data-i]');
- let tTar=0,tAch=0;
- rows.forEach(row=>{
-  const i=Number(row.dataset.i),m=machines[i];
-  if(!m)return;
-  const tar=production(m,hrs),ach=num(m.achieved);
-  tTar+=tar;tAch+=ach;
-  row.querySelector('.ttar').textContent=tar.toFixed(2);
-  row.querySelector('.tpct').textContent=(tar>0?(ach/tar*100):0).toFixed(1)+'%';
+ let tT=0,tA=0;
+ document.querySelectorAll('#machineReport .trow[data-i]').forEach(row=>{
+  const m=DB.machines[Number(row.dataset.i)];if(!m)return;
+  const t=production(m,hrs),a=num(m.achieved);tT+=t;tA+=a;
+  row.querySelector('.ttar').textContent=fmt(t);
+  row.querySelector('.tpct').textContent=fmt(pct(a,t),1)+'%';
  });
  const g=document.querySelector('#machineReport .trow.total');
- if(g){
-  g.querySelector('.gtar').textContent=tTar.toFixed(2);
-  g.querySelector('.gach').textContent=tAch.toFixed(2);
-  g.querySelector('.gpct').textContent=(tTar>0?(tAch/tTar*100):0).toFixed(1)+'%';
- }
+ if(g){g.querySelector('.gtar').textContent=fmt(tT);g.querySelector('.gach').textContent=fmt(tA);g.querySelector('.gpct').textContent=fmt(pct(tA,tT),1)+'%'}
 }
 
-function download(name,rows){
- const csv='\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');
- const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
- a.download=name;a.click();URL.revokeObjectURL(a.href);
+/* ================= hourly log ================= */
+function renderHour(){
+ const d=UI.hour,hrs=hrsVal();
+ const mopts=DB.machines.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');
+ const sopts=Array.from({length:12},(_,i)=>`<option value="${i+1}">ঘণ্টা ${i+1}</option>`).join('');
+ const list=DB.hourly.filter(x=>x.date===d).sort((a,b)=>mName(a.machineId).localeCompare(mName(b.machineId))||a.slot-b.slot);
+ const sum=DB.machines.map(m=>{
+  const logs=list.filter(x=>x.machineId===m.id);
+  const tar=production(m,1)*logs.length;
+  const ach=logs.reduce((s,x)=>s+num(x.kg),0);
+  return {m,hours:logs.length,tar,ach};
+ });
+ document.getElementById('v-hour').innerHTML=`
+  <div class="card"><div class="row"><div><label>তারিখ</label><input type="date" value="${d}" onchange="UI.hour=this.value;renderHour()"></div></div></div>
+  <div class="card">
+   <h3>নতুন ঘণ্টাভিত্তিক এন্ট্রি</h3>
+   <div class="form">
+    <div><label>মেশিন</label><select id="hM">${mopts}</select></div>
+    <div><label>ঘণ্টা</label><select id="hS">${sopts}</select></div>
+    <div><label>উৎপাদন (KG)</label><input id="hK" type="number" step="any"></div>
+    <div><label>নোট</label><input id="hN"></div>
+    <div><button class="primary" style="margin:0" onclick="addHour()">যোগ করুন</button></div>
+   </div>
+   <p class="note">Working Schedule: ${hrs} ঘণ্টা · প্রতি ঘণ্টার টার্গেট মেশিনের KG/H অনুযায়ী।</p>
+  </div>
+  <h3>মেশিনভিত্তিক সারাংশ (${d})</h3>
+  <div class="tw"><table>
+   <tr><th>মেশিন</th><th class="num">লগ ঘণ্টা</th><th class="num">টার্গেট (লগ ঘণ্টা)</th><th class="num">আসল KG</th><th class="num">%</th></tr>
+   ${sum.map(r=>`<tr><td>${esc(r.m.name)}</td><td class="num">${r.hours}</td><td class="num">${fmt(r.tar)}</td><td class="num">${fmt(r.ach)}</td><td class="num">${fmt(pct(r.ach,r.tar),1)}%</td></tr>`).join('')}
+  </table></div>
+  <h3>এন্ট্রি তালিকা</h3>
+  <div class="tw"><table>
+   <tr><th>মেশিন</th><th>ঘণ্টা</th><th class="num">KG</th><th>নোট</th><th></th></tr>
+   ${list.length?list.map(x=>`<tr><td>${esc(mName(x.machineId))}</td><td>${x.slot}</td><td class="num">${fmt(x.kg)}</td><td>${esc(x.note)}</td><td><button class="danger" onclick="delHour('${x.id}')">মুছুন</button></td></tr>`).join(''):'<tr><td colspan="5">এন্ট্রি নেই</td></tr>'}
+  </table></div>`;
 }
+function addHour(){
+ const m=document.getElementById('hM').value,s=document.getElementById('hS').value,kg=num(document.getElementById('hK').value);
+ if(!m){alert('প্রথমে মেশিন যোগ করুন');return}
+ if(kg<=0){alert('KG লিখুন');return}
+ DB.hourly.push({id:uid(),date:UI.hour,machineId:m,slot:Number(s),kg,note:document.getElementById('hN').value.trim()});
+ save();renderHour();
+}
+function delHour(id){if(!confirm('এই এন্ট্রি মুছবেন?'))return;DB.hourly=DB.hourly.filter(x=>x.id!==id);save();renderHour()}
 
-function exportCSV(){
+/* ================= yarn ================= */
+function yKey(n){return String(n||'').trim().toLowerCase()}
+function yarnBalance(){
+ const map={};
+ DB.yarn.forEach(x=>{
+  const k=yKey(x.name);if(!k)return;
+  if(!map[k])map[k]={name:x.name.trim(),inKg:0,outKg:0};
+  if(x.type==='in')map[k].inKg+=num(x.kg);else map[k].outKg+=num(x.kg);
+ });
+ return Object.values(map).map(r=>({...r,bal:r.inKg-r.outKg}));
+}
+function renderYarn(){
+ const names=[...new Set(DB.yarn.map(x=>x.name.trim()).filter(Boolean))];
+ const list=[...DB.yarn].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,300);
+ const bal=yarnBalance();
+ const tIn=bal.reduce((s,r)=>s+r.inKg,0),tOut=bal.reduce((s,r)=>s+r.outKg,0);
+ document.getElementById('v-yarn').innerHTML=`
+  <div class="card">
+   <h3>সুতা IN / OUT এন্ট্রি</h3>
+   <div class="form">
+    <div><label>তারিখ</label><input id="yD" type="date" value="${UI.dash}"></div>
+    <div><label>ধরন</label><select id="yT"><option value="in">IN (ঢুকল)</option><option value="out">OUT (বের হলো)</option></select></div>
+    <div><label>সুতার নাম</label><input id="yN" list="yl"><datalist id="yl">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></div>
+    <div><label>Lot / পার্টি / মেশিন</label><input id="yP"></div>
+    <div><label>KG</label><input id="yK" type="number" step="any"></div>
+    <div><label>নোট</label><input id="yNo"></div>
+    <div><button class="primary" style="margin:0" onclick="addYarn()">যোগ করুন</button></div>
+   </div>
+  </div>
+  <h3>স্টক ব্যালেন্স (সুতা অনুযায়ী)</h3>
+  <div class="tw"><table>
+   <tr><th>সুতা</th><th class="num">IN (KG)</th><th class="num">OUT (KG)</th><th class="num">ব্যালেন্স (KG)</th></tr>
+   ${bal.length?bal.map(r=>`<tr><td>${esc(r.name)}</td><td class="num">${fmt(r.inKg)}</td><td class="num">${fmt(r.outKg)}</td><td class="num ${r.bal<0?'neg':''}">${fmt(r.bal)}</td></tr>`).join('')+`<tr><th>মোট</th><th class="num">${fmt(tIn)}</th><th class="num">${fmt(tOut)}</th><th class="num">${fmt(tIn-tOut)}</th></tr>`:'<tr><td colspan="4">কোনো সুতা নেই</td></tr>'}
+  </table></div>
+  <h3>লেজার (সর্বশেষ ৩০০)</h3>
+  <div class="tw"><table>
+   <tr><th>তারিখ</th><th>ধরন</th><th>সুতা</th><th>Lot/পার্টি</th><th class="num">KG</th><th>নোট</th><th></th></tr>
+   ${list.length?list.map(x=>`<tr><td>${x.date}</td><td>${x.type==='in'?'IN':'OUT'}</td><td>${esc(x.name)}</td><td>${esc(x.party)}</td><td class="num">${fmt(x.kg)}</td><td>${esc(x.note)}</td><td><button class="danger" onclick="delYarn('${x.id}')">মুছুন</button></td></tr>`).join(''):'<tr><td colspan="7">এন্ট্রি নেই</td></tr>'}
+  </table></div>`;
+}
+function addYarn(){
+ const name=document.getElementById('yN').value.trim(),kg=num(document.getElementById('yK').value);
+ if(!name){alert('সুতার নাম লিখুন');return}
+ if(kg<=0){alert('KG লিখুন');return}
+ DB.yarn.push({id:uid(),date:document.getElementById('yD').value||todayStr(),type:document.getElementById('yT').value,name,party:document.getElementById('yP').value.trim(),kg,note:document.getElementById('yNo').value.trim()});
+ save();renderYarn();
+}
+function delYarn(id){if(!confirm('এই এন্ট্রি মুছবেন?'))return;DB.yarn=DB.yarn.filter(x=>x.id!==id);save();renderYarn()}
+
+/* ================= rolls & fabric ================= */
+function inRange(d){
+ const r=UI.roll;
+ if(r.from&&d<r.from)return false;
+ if(r.to&&d>r.to)return false;
+ return true;
+}
+function renderRoll(){
+ const fopts=Object.entries(FABRICS).map(([k,f])=>`<option value="${k}">${f.label}</option>`).join('');
+ const mopts=`<option value="">—</option>`+DB.machines.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('');
+ const list=DB.rolls.filter(x=>inRange(x.date)).sort((a,b)=>b.date.localeCompare(a.date));
+ const byF={};
+ list.forEach(x=>{const k=x.fabric||'—';byF[k]=byF[k]||{n:0,kg:0};byF[k].n++;byF[k].kg+=num(x.weight)});
+ const byM={};
+ list.forEach(x=>{const k=x.machineId||'';byM[k]=byM[k]||{n:0,kg:0};byM[k].n++;byM[k].kg+=num(x.weight)});
+ const tKg=list.reduce((s,x)=>s+num(x.weight),0);
+ document.getElementById('v-roll').innerHTML=`
+  <div class="card">
+   <h3>নতুন রোল এন্ট্রি</h3>
+   <div class="form">
+    <div><label>তারিখ</label><input id="rD" type="date" value="${UI.dash}"></div>
+    <div><label>মেশিন</label><select id="rM">${mopts}</select></div>
+    <div><label>ফেব্রিক</label><select id="rF">${fopts}</select></div>
+    <div><label>রোল নম্বর</label><input id="rNo"></div>
+    <div><label>ওজন (KG)</label><input id="rW" type="number" step="any"></div>
+    <div><label>প্রস্থ (inch)</label><input id="rWd" type="number" step="any"></div>
+    <div><label>GSM</label><input id="rG" type="number" step="any"></div>
+    <div><label>নোট</label><input id="rN"></div>
+    <div><button class="primary" style="margin:0" onclick="addRoll()">যোগ করুন</button></div>
+   </div>
+  </div>
+  <div class="card row">
+   <div><label>থেকে</label><input type="date" value="${UI.roll.from}" onchange="UI.roll.from=this.value;renderRoll()"></div>
+   <div><label>পর্যন্ত</label><input type="date" value="${UI.roll.to}" onchange="UI.roll.to=this.value;renderRoll()"></div>
+   <div><label>&nbsp;</label><button class="secondary" onclick="UI.roll={from:'',to:''};renderRoll()">সব দেখান</button></div>
+  </div>
+  <h3>ফেব্রিক রিপোর্ট</h3>
+  <div class="tw"><table>
+   <tr><th>ফেব্রিক</th><th class="num">রোল</th><th class="num">মোট KG</th><th class="num">গড় KG/রোল</th></tr>
+   ${Object.keys(byF).length?Object.entries(byF).map(([k,v])=>`<tr><td>${FABRICS[k]?FABRICS[k].label:k}</td><td class="num">${v.n}</td><td class="num">${fmt(v.kg)}</td><td class="num">${fmt(v.n?v.kg/v.n:0)}</td></tr>`).join('')+`<tr><th>মোট</th><th class="num">${list.length}</th><th class="num">${fmt(tKg)}</th><th class="num">${fmt(list.length?tKg/list.length:0)}</th></tr>`:'<tr><td colspan="4">কোনো রোল নেই</td></tr>'}
+  </table></div>
+  <h3>মেশিন রিপোর্ট</h3>
+  <div class="tw"><table>
+   <tr><th>মেশিন</th><th class="num">রোল</th><th class="num">মোট KG</th></tr>
+   ${Object.entries(byM).length?Object.entries(byM).map(([k,v])=>`<tr><td>${esc(mName(k))}</td><td class="num">${v.n}</td><td class="num">${fmt(v.kg)}</td></tr>`).join(''):'<tr><td colspan="3">কোনো রোল নেই</td></tr>'}
+  </table></div>
+  <h3>রোল তালিকা</h3>
+  <div class="tw"><table>
+   <tr><th>তারিখ</th><th>মেশিন</th><th>ফেব্রিক</th><th>রোল নং</th><th class="num">KG</th><th class="num">প্রস্থ</th><th class="num">GSM</th><th>নোট</th><th></th></tr>
+   ${list.length?list.map(x=>`<tr><td>${x.date}</td><td>${esc(mName(x.machineId))}</td><td>${FABRICS[x.fabric]?FABRICS[x.fabric].label:'—'}</td><td>${esc(x.rollNo)}</td><td class="num">${fmt(x.weight)}</td><td class="num">${esc(x.width)}</td><td class="num">${esc(x.gsm)}</td><td>${esc(x.note)}</td><td><button class="danger" onclick="delRoll('${x.id}')">মুছুন</button></td></tr>`).join(''):'<tr><td colspan="9">কোনো রোল নেই</td></tr>'}
+  </table></div>`;
+}
+function addRoll(){
+ const w=num(document.getElementById('rW').value);
+ if(w<=0){alert('রোলের ওজন (KG) লিখুন');return}
+ DB.rolls.push({id:uid(),date:document.getElementById('rD').value||todayStr(),machineId:document.getElementById('rM').value,fabric:document.getElementById('rF').value,rollNo:document.getElementById('rNo').value.trim(),weight:w,width:document.getElementById('rWd').value,gsm:document.getElementById('rG').value,note:document.getElementById('rN').value.trim()});
+ save();renderRoll();
+}
+function delRoll(id){if(!confirm('এই রোল মুছবেন?'))return;DB.rolls=DB.rolls.filter(x=>x.id!==id);save();renderRoll()}
+
+/* ================= counter ================= */
+function renderCounter(){
+ const c=DB.counter;
+ const opts=Object.entries(FABRICS).map(([k,f])=>`<option value="${k}" ${k===c.fabric?'selected':''}>${f.label}</option>`).join('');
+ const list=[['dia','Dia (Inch)'],['gauge','Gauge'],['feeder','Total Feeder'],...partFields(c.fabric),['qty','Quantity (KG)']];
+ document.getElementById('v-cnt').innerHTML=`
+  <div class="machine">
+   <div class="mhead"><select onchange="DB.counter.fabric=this.value;save();renderCounter()">${opts}</select><span class="pill cres"></span></div>
+   <div class="fields">${list.map(([k,l])=>inp(c,k,l,`updCounter('${k}',this.value)`)).join('')}</div>
+  </div>
+  <p class="note">Counter = Quantity ÷ (প্রতি রাউন্ডে KG)। 1x1 Rib-এ ÷ 2, 2x2 Rib-এ ÷ (4/3), 3T Fleece-এ Knit + Binding + Loop-এর যোগফল ÷ 3, এবং Terry-তে 0.85 গুণ যোগ হবে।</p>`;
+ refreshCounter();
+}
+function updCounter(k,v){DB.counter[k]=v;save();refreshCounter()}
+function refreshCounter(){const el=document.querySelector('#v-cnt .cres');if(el)el.textContent='Counter: '+fmt(counterValue(DB.counter))}
+
+/* ================= export & backup ================= */
+function toB64(text){
+ const bytes=new TextEncoder().encode(text);let bin='';
+ bytes.forEach(b=>bin+=String.fromCharCode(b));
+ return btoa(bin);
+}
+function download(name,mime,text){
+ if(window.AndroidBridge&&AndroidBridge.saveFile){AndroidBridge.saveFile(name,mime,toB64(text));return}
+ const url=URL.createObjectURL(new Blob([text],{type:mime}));
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function csvText(rows){return '\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(',')).join('\n')}
+function xmlEsc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))}
+function xlsText(sheets){
+ const ws=sheets.map(s=>{
+  const rows=s.rows.map((r,ri)=>'<Row>'+r.map(v=>{
+   const st=ri===0?' ss:StyleID="h"':'';
+   return (typeof v==='number'&&isFinite(v))?`<Cell${st}><Data ss:Type="Number">${v}</Data></Cell>`:`<Cell${st}><Data ss:Type="String">${xmlEsc(v)}</Data></Cell>`;
+  }).join('')+'</Row>').join('');
+  const name=s.name.replace(/[\[\]:*?\/\\]/g,'').slice(0,31);
+  return `<Worksheet ss:Name="${xmlEsc(name)}"><Table>${rows}</Table></Worksheet>`;
+ }).join('');
+ return `<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="h"><Font ss:Bold="1"/><Interior ss:Color="#E5EFEB" ss:Pattern="Solid"/></Style></Styles>${ws}</Workbook>`;
+}
+function excelRows(){
  const hrs=hrsVal();
- const rows=[['Machine','Fabric Type','RPM','Dia','Gauge','Feeder','Count','Stitch Length','Binding Count','Binding S/L','Loop Count','Loop S/L','Efficiency %','Counter/Hr','KG/Hour','KG/Shift']];
- machines.forEach(m=>rows.push([m.name,FABRICS[m.fabric].label,m.rpm,m.dia,m.gauge,m.feeder,m.count,m.stitch,m.bindCount,m.bindSL,m.loopCount,m.loopSL,m.eff,Math.round(60*num(m.rpm)),production(m,1).toFixed(3),production(m,hrs).toFixed(3)]));
- download('knitting-production.csv',rows);
+ const mach=[['Machine','Fabric','RPM','Dia','Gauge','Feeder','Count','Stitch/SL','Binding Count','Binding SL','Loop Count','Loop SL','Eff %','KG/H',`KG/${hrs}h`]];
+ DB.machines.forEach(m=>mach.push([m.name,FABRICS[m.fabric].label,num(m.rpm),num(m.dia),num(m.gauge),num(m.feeder),num(m.count),num(m.stitch),num(m.bindCount),num(m.bindSL),num(m.loopCount),num(m.loopSL),num(m.eff),+fmt(production(m,1),3),+fmt(production(m,hrs),2)]));
+ const hourly=[['Date','Machine','Hour','KG','Note']];
+ [...DB.hourly].sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>hourly.push([x.date,mName(x.machineId),x.slot,num(x.kg),x.note]));
+ const ledger=[['Date','Type','Yarn','Lot/Party','KG','Note']];
+ [...DB.yarn].sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>ledger.push([x.date,x.type==='in'?'IN':'OUT',x.name,x.party,num(x.kg),x.note]));
+ const bal=[['Yarn','IN (KG)','OUT (KG)','Balance (KG)']];
+ yarnBalance().forEach(r=>bal.push([r.name,+fmt(r.inKg),+fmt(r.outKg),+fmt(r.bal)]));
+ const rolls=[['Date','Machine','Fabric','Roll No','Weight KG','Width','GSM','Note']];
+ [...DB.rolls].sort((a,b)=>a.date.localeCompare(b.date)).forEach(x=>rolls.push([x.date,mName(x.machineId),FABRICS[x.fabric]?FABRICS[x.fabric].label:'',x.rollNo,num(x.weight),x.width,x.gsm,x.note]));
+ const byF={};
+ DB.rolls.forEach(x=>{const k=FABRICS[x.fabric]?FABRICS[x.fabric].label:'—';byF[k]=byF[k]||{n:0,kg:0};byF[k].n++;byF[k].kg+=num(x.weight)});
+ const fabRep=[['Fabric','Rolls','Total KG','Avg KG/Roll']];
+ Object.entries(byF).forEach(([k,v])=>fabRep.push([k,v.n,+fmt(v.kg),+fmt(v.n?v.kg/v.n:0)]));
+ const s=dayStats(UI.exp);
+ const daily=[['Metric','Value'],['Date',UI.exp],['Shift target KG',+fmt(s.tar)],['Logged achieved KG',+fmt(s.ach)],['Achieved %',+fmt(pct(s.ach,s.tar),1)],['Rolls (count)',s.rollCount],['Rolls KG',+fmt(s.rollKg)],['Yarn IN KG',+fmt(s.yIn)],['Yarn OUT KG',+fmt(s.yOut)],['Yarn stock KG',+fmt(s.stock)]];
+ return [
+  {name:'Machines',rows:mach},{name:'Hourly Log',rows:hourly},{name:'Yarn Ledger',rows:ledger},
+  {name:'Yarn Balance',rows:bal},{name:'Rolls',rows:rolls},{name:'Fabric Report',rows:fabRep},{name:'Daily Summary',rows:daily}
+ ];
 }
-
+function exportExcel(){
+ download(`knitting-production-${UI.exp}.xls`,'application/vnd.ms-excel',xlsText(excelRows()));
+}
 function exportAchieved(){
  const hrs=hrsVal();
  const rows=[['Machine','Fabric Type','Working Hours','Target KG','Achieved KG','Achieved %']];
  let tT=0,tA=0;
- machines.forEach(m=>{
-  const t=production(m,hrs),a=num(m.achieved);
-  tT+=t;tA+=a;
-  rows.push([m.name,FABRICS[m.fabric].label,hrs,t.toFixed(2),a.toFixed(2),(t>0?(a/t*100):0).toFixed(1)]);
- });
- rows.push(['TOTAL','',hrs,tT.toFixed(2),tA.toFixed(2),(tT>0?(tA/tT*100):0).toFixed(1)]);
- download('achieved-production.csv',rows);
+ DB.machines.forEach(m=>{const t=production(m,hrs),a=num(m.achieved);tT+=t;tA+=a;rows.push([m.name,FABRICS[m.fabric].label,hrs,fmt(t),fmt(a),fmt(pct(a,t),1)])});
+ rows.push(['TOTAL','',hrs,fmt(tT),fmt(tA),fmt(pct(tA,tT),1)]);
+ download('achieved-production.csv','text/csv;charset=utf-8',csvText(rows));
 }
-
+function backupText(){return JSON.stringify(DB,null,2)}
+function doBackup(){
+ DB.settings.lastBackup=new Date().toISOString();save();
+ download(`knitting-backup-${todayStr()}.json`,'application/json',backupText());
+ renderExport();
+}
+function restoreFrom(text){
+ let obj;
+ try{obj=JSON.parse(text)}catch(e){alert('ফাইল/টেক্সট ঠিক নয় (JSON পড়া যায়নি)');return}
+ if(!obj||!Array.isArray(obj.machines)){alert('এটি Knitting ব্যাকআপ ফাইল নয়');return}
+ if(!confirm('বর্তমান সব ডেটা এই ব্যাকআপ দিয়ে বদলে যাবে। চালিয়ে যাবেন?'))return;
+ DB=normalize(obj);save();
+ alert('ব্যাকআপ পুনরুদ্ধার হয়েছে');
+ showTab('dash');
+}
+function restoreFile(input){
+ const f=input.files&&input.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>restoreFrom(String(r.result));r.readAsText(f);
+}
+function restorePaste(){restoreFrom(document.getElementById('bkText').value)}
 function resetAll(){
- if(!confirm('সব মেশিন, Achieved ও Counter-এর ডেটা রিসেট করবেন?'))return;
- machines=[{...MDEF}];
- counter={...CDEF};
- document.getElementById('hours').value='8';
- localStorage.setItem('knitHours','8');
- saveMachines();saveCounter();
- buildCards();buildCounter();
+ if(!confirm('সব ডেটা (মেশিন, সুতা, রোল, ঘণ্টা লগ) মুছে যাবে। নিশ্চিত?'))return;
+ DB=normalize({});save();showTab('dash');
+}
+function renderExport(){
+ const last=DB.settings.lastBackup;
+ const days=last?Math.floor((Date.now()-new Date(last).getTime())/86400000):null;
+ const warn=!last||days>7;
+ document.getElementById('v-exp').innerHTML=`
+  ${warn?`<div class="banner">⚠️ ${last?`শেষ ব্যাকআপ ${days} দিন আগে।`:'এখনও কোনো ব্যাকআপ নেওয়া হয়নি।'} সপ্তাহে অন্তত একবার ব্যাকআপ নিন। ডেটা এই ব্রাউজার/ফোনেই সংরক্ষিত থাকে।</div>`:''}
+  <div class="card">
+   <h3>Excel এক্সপোর্ট</h3>
+   <div class="row"><div><label>Daily Summary-র তারিখ</label><input type="date" value="${UI.exp}" onchange="UI.exp=this.value;renderExport()"></div></div>
+   <button class="primary" onclick="exportExcel()">Excel ফাইল ডাউনলোড (.xls, সব শিট)</button>
+   <p class="note">শিটগুলো: Machines, Hourly Log, Yarn Ledger, Yarn Balance, Rolls, Fabric Report, Daily Summary।</p>
+  </div>
+  <div class="card">
+   <h3>ব্যাকআপ</h3>
+   <p class="note">শেষ ব্যাকআপ: ${last?new Date(last).toLocaleString():'নেই'}</p>
+   <button class="primary" onclick="doBackup()">ব্যাকআপ ফাইল ডাউনলোড (.json)</button>
+   <h3>পুনরুদ্ধার</h3>
+   <input type="file" accept=".json,application/json" onchange="restoreFile(this)">
+   <p class="note">অথবা নিচে ব্যাকআপের JSON পেস্ট করে পুনরুদ্ধার করুন।</p>
+   <textarea id="bkText" placeholder="ব্যাকআপ JSON এখানে পেস্ট করুন"></textarea>
+   <button class="secondary primary" onclick="restorePaste()">পেস্ট করা ডেটা দিয়ে পুনরুদ্ধার</button>
+  </div>
+  <div class="card">
+   <h3>ডেটা রিসেট</h3>
+   <button class="danger" onclick="resetAll()">সব ডেটা মুছুন</button>
+  </div>`;
 }
 
-buildCards();
-buildCounter();
+/* ================= start ================= */
+document.getElementById('hours').value=DB.hours;
+showTab('dash');
 </script>
 </body>
 </html>
